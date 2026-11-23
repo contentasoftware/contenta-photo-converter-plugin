@@ -17,7 +17,7 @@ Contenta Converter also works without an agent: open it from the Start menu and 
 
 ## Price and trial
 
-- $129, a one-time purchase. No subscription needed. Prices: https://www.contenta-converter.com/buy.php
+- $129 to buy once, or subscribe. Prices: https://www.contenta-converter.com/buy.php
 - The free trial has no end date: the first 10 outputs per PC come out clean, later ones carry a trial watermark (PDF albums, merged PDFs and slideshows are always marked on the trial). `contenta status` shows how many clean outputs are left; a batch spends one per file. Nothing stops working; a licence removes the limits.
 - After buying, the licence key arrives by email. Enter it in Contenta Converter's Register page, or run
   `contenta register <email> <key>` in a terminal. The key does not need to go through the chat.

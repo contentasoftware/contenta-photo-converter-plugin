@@ -10,15 +10,25 @@
       "name": "contenta-photo-converter",
       "source": "./",
       "description": "Contenta Photo Converter on your Windows PC from your AI agent: batch image conversion, resizing, effects, metadata, PDF albums and slideshows for 100+ image formats. Runs locally on your files.",
-      "version": "1.0.11",
+      "version": "1.0.12",
       "tags": [
+        "mcp",
+        "mcp-server",
+        "model-context-protocol",
         "windows",
         "batch",
-        "mcp",
-        "image",
-        "conversion",
-        "resizing",
-        "effects"
+        "image-converter",
+        "photo-converter",
+        "raw",
+        "cr3",
+        "heic",
+        "avif",
+        "jxl",
+        "psd",
+        "pdf",
+        "qrp",
+        "exif",
+        "watermark"
       ]
     }
   ]

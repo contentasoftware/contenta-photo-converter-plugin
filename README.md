@@ -21,6 +21,19 @@ Contenta Converter also works without an agent: open it from the Start menu and 
 - The free trial has no end date: the first 10 outputs per PC come out clean, later ones carry a trial watermark (PDF albums, merged PDFs and slideshows are always marked on the trial). `contenta status` shows how many clean outputs are left; a batch spends one per file. Nothing stops working; a licence removes the limits.
 - After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on Contenta Converter's Register page or run `contenta register <email> <key>` in a terminal.
 
+**Lines about the price in answers.** The plugin's commands, its skill and the app's own tools can add a line about the price or the licence of Contenta Converter to an answer. Where and when:
+
+- Each command listed under Commands ends its answer with one line, once: what is free on this PC and the price of a licence, with a link to the prices page. It says this with or without a licence. Where it applies, a command also says what the trial does to its result.
+- The skill: on the trial, before a batch, the agent tells you how many files will come out clean and that a licence removes the watermark, with a link to the buy page.
+- The app: a tool result that came out with the trial watermark carries one trial notice with the buy link (newer app versions also name the price). `get_license_status` returns the trial state and can include the buy link and the price.
+- With a licence, the skill and the app add none of these.
+
+## Commands
+
+- `/contenta-photo-converter:email-size-photos`: Make these photos small enough to email.
+- `/contenta-photo-converter:folder-to-one-pdf`: Turn a folder of photos or scans into one PDF.
+- `/contenta-photo-converter:open-any-file`: Open a file nothing else opens.
+
 ## Install
 
 **Claude Code** (Windows): two commands, typed inside Claude Code. This repository is its own one-plugin
@@ -50,9 +63,10 @@ Client-by-client instructions: https://www.npmjs.com/package/@contentasoft/conte
 
 ## What is included
 
-- **MCP server** `contenta-photo-converter` with the tools `convert_image`, `batch_convert`, `run_job`, `check_image`, `ai_transform`, `create_pdf_album`, `create_slideshow`, `merge_pdfs`, `detect_format`, `get_file_info`, `list_formats`, `list_effects`, `read_metadata`, `write_metadata`, `get_license_status`, `register_license`. Each tool
+- **MCP server** `contenta-photo-converter` with the tools `convert_image`, `batch_convert`, `run_job`, `check_image`, `create_pdf_album`, `create_slideshow`, `merge_pdfs`, `detect_format`, `get_file_info`, `list_formats`, `list_effects`, `read_metadata`, `write_metadata`, `get_license_status`, `register_license`. Each tool
   says whether it only reads files, writes new files, may overwrite files, or uses the internet.
 - **Skill** `contenta-image-processing`: how and when the agent should use those tools and the `contenta` command line.
+- **Commands** in `commands/`: `email-size-photos.md`, `folder-to-one-pdf.md`, `open-any-file.md`.
 
 ## For developers
 
@@ -77,7 +91,6 @@ Every `contenta` command, option and exit code, the JSON output and every MCP to
 ## Privacy
 
 - Converting, resizing, effects, metadata, PDF albums and slideshows run on this PC and need no internet connection.
-- One tool uses the internet: `ai_transform` sends the image to Google Gemini on your own Gemini API key. The skill tells the agent to ask you first.
 - The app sends usage statistics (which tools ran, which MCP client connected, trial state) and crash reports to
   ContentaSoft, tagged with a hashed machine ID. They never contain your files; a crash report can contain a file
   name, but folder paths are removed. To turn them off, open the app and
@@ -93,6 +106,9 @@ Every `contenta` command, option and exit code, the JSON output and every MCP to
   bytes as the npm package `@contentasoft/contenta-photo-converter-mcp`, MIT, no dependencies; source: https://github.com/contentasoftware/mcp-launcher)
   or, without Node.js, the Windows PowerShell stub `server/stub.ps1` serves one tool, `get_started`. Neither sends
   anything over the network.
+- `launch.cmd` runs `contenta serve` and the Node launcher through `server/tool-filter.ps1` (Windows PowerShell). It
+  keeps the plugin to the tools listed under What is included: the tool list shows only those, and a call to any other
+  tool the app has is refused without reaching the app. Everything else passes through unchanged.
 - While Claude Code uses the skill, it can use the plugin's MCP tools and run the app's own command-line tool in Bash or
   PowerShell without asking (`allowed-tools: Bash(contenta *) PowerShell(contenta *) Bash(contenta.exe *) PowerShell(contenta.exe *) mcp__plugin_contenta-photo-converter_contenta-photo-converter`). That permission ends when you send your next message.
   Other commands follow your own Claude Code permission settings.

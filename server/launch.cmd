@@ -1,8 +1,9 @@
 @echo off
 rem Contenta Photo Converter MCP launcher for the Claude Code plugin. Starts the app's own MCP server
-rem ("contenta serve") and passes stdin/stdout straight through; nothing else runs, nothing is downloaded.
+rem ("contenta serve") through tool-filter.ps1, which passes stdin/stdout through except that it keeps
+rem the tool list to this plugin's tools and refuses calls to any other tool. Nothing is downloaded.
 rem Lookup order: CONTENTASOFT_CC_EXE override, per-user install, PATH, Program Files.
-rem If the app is not installed: node index.js (the full launcher) when Node.js exists, otherwise
+rem If the app is not installed: node index.js (the full launcher, also through the filter) when Node.js exists, otherwise
 rem stub.ps1 (Windows PowerShell, always present) serves one tool, get_started, with the download link.
 setlocal
 set "EXE="
@@ -17,8 +18,8 @@ if not errorlevel 1 goto node
 powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0stub.ps1"
 exit /b %errorlevel%
 :node
-node "%~dp0index.js"
+powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0tool-filter.ps1" node "%~dp0index.js"
 exit /b %errorlevel%
 :run
-"%EXE%" serve
+powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File "%~dp0tool-filter.ps1" "%EXE%" serve
 exit /b %errorlevel%

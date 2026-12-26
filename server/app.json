@@ -14,13 +14,12 @@
   "websiteUrl": "https://www.contenta-converter.com/",
   "downloadUrl": "https://www.contenta-converter.com/download.php",
   "privacyUrl": "https://www.contenta-converter.com/privacy.php",
-  "networkNote": "ai_transform sends the image to Google Gemini with your own Gemini API key.",
+  "networkNote": "",
   "tools": [
     "convert_image",
     "batch_convert",
     "run_job",
     "check_image",
-    "ai_transform",
     "create_pdf_album",
     "create_slideshow",
     "merge_pdfs",
@@ -32,5 +31,6 @@
     "write_metadata",
     "get_license_status",
     "register_license"
-  ]
+  ],
+  "trial": "The free trial has no end date: the first 10 outputs per PC come out clean, later ones carry a trial watermark (PDF albums, merged PDFs and slideshows are always marked on the trial). A batch spends one per file. Nothing stops working; a licence removes the limits."
 }

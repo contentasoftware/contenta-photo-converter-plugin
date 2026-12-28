@@ -8,7 +8,7 @@ allowed-tools: Bash(contenta *) PowerShell(contenta *) Bash(contenta.exe *) Powe
 
 Use the `contenta` CLI (Contenta Converter 9.3.8, Windows; `--max-bytes`, `run`, `check --no-text` and the alpha fields of `info` need 9.2.0+). Default per-user install: `%LOCALAPPDATA%\Programs\ContentaConverter\contenta.exe`, on the user PATH. Check with `contenta --version` (it prints the build id after a `+`). Full reference: https://github.com/brunojanvier77/ContentaSoft/blob/main/contenta-converter/cli.md
 
-**Privacy (offline, zero-upload, GDPR-friendly):** conversion, batch processing, metadata edits, PDF/TIFF splitting, and `check --no-text` (Windows OCR) all run locally on the user's PC with zero uploads. Only optional license registration (`register` / `register_license`) uses the network.
+**Privacy:** conversion, batch processing, metadata edits, PDF/TIFF splitting, and `check --no-text` (Windows OCR) all run on the user's PC, and the images are not uploaded. License registration (`register` / `register_license`) goes online. The app also sends usage statistics and crash reports to ContentaSoft, never the files themselves; Settings, Privacy turns them off.
 
 **Legacy, archive and GIS formats:** run `contenta formats --json` to confirm the installed build's exact decoder list. Contenta Converter handles legacy/archive and GIS inputs including QuickReport (`.qrp`), iPod/iPhone photo thumbs (`.ithmb`), Kodak Photo CD (`.pcd`), Paint.NET (`.pdn`), MrSID (`.sid`), DjVu (`.djvu`), and Windows metafiles (`.emf`/`.wmf`), alongside camera RAW and modern formats.
 

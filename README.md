@@ -3,7 +3,7 @@
 **Windows 10/11 only.** There is no Mac or Linux version: on a Mac or Linux machine the plugin installs, but its
 server cannot start.
 
-Use **Contenta Photo Converter** (the Contenta Converter app) from your AI agent on your Windows PC: batch image conversion, resizing, effects, metadata, PDF albums and slideshows for 100+ image formats. You ask in plain words and the
+Use **Contenta Photo Converter** from your AI agent on your Windows PC: batch image conversion, resizing, effects, metadata, PDF albums and slideshows for 100+ image formats. You ask in plain words and the
 agent does the work on files on your computer. It works with any agent that runs local MCP servers: Cursor,
 Claude Code, Codex, VS Code, Windsurf and others.
 
@@ -13,15 +13,15 @@ Claude Code, Codex, VS Code, Windsurf and others.
 - "Convert the HEIC photos from my iPhone to JPG so I can email them."
 - "Shrink these listing photos to under 500 KB each."
 
-Contenta Converter also works without an agent: open it from the Start menu and work in its own window.
+Contenta Photo Converter also works without an agent: open it from the Start menu and work in its own window.
 
 ## Price and trial
 
 - $129 to buy once, or subscribe. Prices: https://www.contenta-converter.com/buy.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
 - The free trial has no end date: the first 10 outputs per PC come out clean, later ones carry a trial watermark (PDF albums, merged PDFs and slideshows are always marked on the trial). `contenta status` shows how many clean outputs are left; a batch spends one per file. A licence removes the limits.
-- After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on Contenta Converter's Register page or run `contenta register <email> <key>` in a terminal.
+- After buying, the licence key arrives by email. Once the app is installed and connected, your agent can call `register_license` with the purchase email and key in chat; you can also enter them on Contenta Photo Converter's Register page or run `contenta register <email> <key>` in a terminal.
 
-**Lines about the price in answers.** The plugin's commands, its skill and the app's own tools can add a line about the price or the licence of Contenta Converter to an answer. Where and when:
+**Lines about the price in answers.** The plugin's commands, its skill and the app's own tools can add a line about the price or the licence of Contenta Photo Converter to an answer. Where and when:
 
 - Each command listed under Commands ends its answer with one line, once: what is free on this PC and the price of a licence, with a link to the prices page. It says this with or without a licence. Where it applies, a command also says what the trial does to its result. Where the app's tools are missing, a command gives the free download link once (none to someone without a Windows PC), and never says that a licence is needed to keep using the app.
 - The skill: on the trial, before a batch, the agent tells you how many files will come out clean and that a licence removes the watermark, with a link to the buy page.
@@ -55,7 +55,7 @@ Client-by-client instructions: https://www.npmjs.com/package/@contentasoft/conte
 
 ## What you need
 
-- Windows 10 or 11 with **Contenta Converter** installed. It has a free trial: https://www.contenta-converter.com/download.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
+- Windows 10 or 11 with **Contenta Photo Converter** installed. It has a free trial: https://www.contenta-converter.com/download.php?utm_source=mcp&utm_medium=agent&utm_campaign=plugin
   (if it is not installed yet, the `get_started` tool gives the agent the download link and the steps).
 - Nothing else for the Claude Code plugin: its launcher is a Windows batch file (`server/launch.cmd`) that starts the
   app's own MCP server. Node.js is not required; only the `npx` route for other clients needs it.
@@ -76,7 +76,7 @@ Client-by-client instructions: https://www.npmjs.com/package/@contentasoft/conte
   To convert each new photo saved to a folder while you are signed in, start `watch` at logon; it runs until you sign out or close its window:
 
   ```
-  schtasks /create /tn "Contenta Converter watch" /sc onlogon /tr "contenta watch D:\Inbox -o D:\Ready --format webp"
+  schtasks /create /tn "Contenta Photo Converter watch" /sc onlogon /tr "contenta watch D:\Inbox -o D:\Ready --format webp"
   ```
 - Every command takes `--json` and prints one JSON object on stdout (logs go to stderr): `success`, `exitCode`, `error`, `warnings`, `errors` and `outputs`, plus the trial fields when they apply. Add `--progress` for one `{"type":"progress",...}` line per finished file before that object.
 - Exit codes: 0 done · 1 unexpected error · 2 invalid arguments · 3 input not found or unreadable · 4 some items failed (the others are written) · 5 nothing succeeded · 6 the licence or trial refused the run · 130 cancelled. The four ContentaSoft command lines share this table.
@@ -116,5 +116,5 @@ Every `contenta` command, option and exit code, the JSON output and every MCP to
 
 ## License
 
-This plugin and the launcher are MIT-licensed (see LICENSE). Contenta Converter itself is commercial software by
+This plugin and the launcher are MIT-licensed (see LICENSE). Contenta Photo Converter itself is commercial software by
 ContentaSoft AB.

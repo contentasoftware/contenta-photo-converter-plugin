@@ -147,7 +147,7 @@ while ($null -ne ($line = $in.ReadLine())) {
         protocolVersion = $v
         # The list changes when get_started hands the connection over to an app installed meanwhile.
         capabilities = [ordered]@{ tools = [ordered]@{ listChanged = $true } }
-        serverInfo = [ordered]@{ name = 'contenta-photo-converter'; version = '1.0.14' }
+        serverInfo = [ordered]@{ name = 'contenta-photo-converter'; version = '1.0.15' }
         instructions = 'Contenta Photo Converter is not installed on this computer. Call get_started for what to do.'
       })
     }
